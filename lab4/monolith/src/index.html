@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en" data-variant="monolith">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio (single front end)</title>
+<style>
+  body{margin:0;background:#faf8f4;font-family:"Segoe UI",system-ui,sans-serif}
+</style>
+</head>
+<body>
+<app-header></app-header>
+<main><app-gallery></app-gallery></main>
+<app-footer></app-footer>
+
+<!-- Same app, built as one bundle -->
+<script src="/app.js"></script>
+<script src="/measure.js"></script>
+</body>
+</html>

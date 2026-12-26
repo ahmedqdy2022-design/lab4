@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" data-variant="shell">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio (micro-frontends shell)</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#1d1b2e">
+<link rel="icon" href="/icon-192.png">
+<style>
+  body{margin:0;background:#faf8f4;font-family:"Segoe UI",system-ui,sans-serif}
+  #err{color:#b3261e;padding:0 28px}
+  #err p{margin:8px 0}
+</style>
+<script>
+  function fail(name) {
+    var p = document.createElement('p');
+    p.textContent = name + ' module failed to load. The rest of the page still works.';
+    document.getElementById('err').appendChild(p);
+  }
+</script>
+</head>
+<body>
+<div id="err"></div>
+<app-header></app-header>
+<main><app-gallery></app-gallery></main>
+<app-footer></app-footer>
+
+<!-- Three independently built and deployed micro-frontends (ports 3001 to 3003) -->
+<script src="http://localhost:3001/header.js" onerror="fail('Header')"></script>
+<script src="http://localhost:3002/gallery.js" onerror="fail('Gallery')"></script>
+<script src="http://localhost:3003/footer.js" onerror="fail('Footer')"></script>
+
+<script src="/measure.js"></script>
+<script>
+  // PWA extension: the service worker is only registered with ?pwa so it does not affect measurements.
+  if ('serviceWorker' in navigator && location.search.indexOf('pwa') !== -1) {
+    navigator.serviceWorker.register('/sw.js');
+  }
+</script>
+</body>
+</html>

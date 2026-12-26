@@ -1,0 +1,6 @@
+bundle,raw_bytes,gzip_bytes
+mfe-header (header.js),2817,1351
+mfe-gallery (gallery.js),4078,1984
+mfe-footer (footer.js),2398,1211
+sum of 3 micro-frontends,9293,4546
+monolith (app.js),6105,2508
